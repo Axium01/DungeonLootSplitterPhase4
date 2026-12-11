@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en-US">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width">
+        <meta name="author" content="Milo Wearn">
+        <title>Dungeon Loot Splitter</title>
+        <link rel="stylesheet" href="css/style.css">
+        <script src="js/script.js" defer></script>
+    </head>
+    <body>
+        <header>
+            <h1>Dungeon Loot Splitter</h1>
+        </header>
+        <!-- main is the container for the grid -->
+        <main>
+            <!-- party setup -->
+            <section class="party-setup">
+                <h2>Party Setup</h2>
+                <label for="party-num">Number of Party Members:</label>
+                <input type="number" id="party-num" name="party-num" min="1" step="1" value="1">
+                <!-- errors all appear simultaneously as <p> -->
+                <div id="party-error">
+                </div>
+            </section>
+
+            <!-- add loot -->
+            <section class="loot-add">
+                <h2>Add Loot</h2>
+                <label for="lootName">Loot Name:</label>
+                <input type="text" id="lootName" name="loot-name"><br>
+                <label for="lootValue">Loot Value:</label>
+                <input type="number" id="lootValue" name="loot-value" min="0" step="0.01"><br>
+                <label for="lootQuantity">Loot Quantity:</label>
+                <input type="number" id="lootQuantity" name="loot-quantity" min="1" step="1"><br>
+                <button id="loot-add-button">Add Loot</button>
+                <div id="add-error">
+                </div>
+            </section>
+
+            <!-- loot list -->
+            <section class="list-loot">
+                <h2>Loot List</h2>
+                <div id="loot-list">
+                    <div class="loot-header">Name</div>
+                    <div class="loot-header">Value</div>
+                    <div class="loot-header">Quantity</div>
+                    <div class="loot-header">Remove</div>
+
+                    <div id="lootRows"></div>
+                </div>
+                <div id="list-error">
+                </div>
+                <p id="total-holder-list">Total Loot: -</p>
+            </section>
+
+            <!-- split loot -->
+            <section class="loot-split">
+                <h2>Split Loot</h2>
+                <div id="split-log">
+                </div>
+                <button id="loot-split-button" disabled>Split Loot</button>
+                <div id="split-error">
+                </div>
+                <p id="total-holder-split">Total Loot: -</p>
+                <p id="loot-per-member-holder">Loot Per Party Member: -</p>
+            </section>
+
+            
+            <!-- reflection -->
+            <section class="reflection">
+                <h2>Logic Explanation</h2>
+                <p>The Loot array serves as the single source of truth because it stores all information about the items entered by the user, including their names, values, and quantities.</p>
+                <p>The functions retrieve and/or alter the data in it, but the array is bound to the program as a whole and not each function separately, so all functions have a consistent data source.</p>
+                <p>Loot Quantity was added by changing the structure of objects in the Loot array from {name: "X", value: Y} to {name: "X", value: Y, quantity: Z}.</p>
+                <p>Calculations for the split take quantity into account by simply multiplying the value to the quantity.</p>
+                <p>The program's state determines which elements are displayed and which actions are available to the user, with updateUI checking that state and updating the interface accordingly.</p>
+                <p>For example, the split results remain hidden when the Loot array is empty, and the Split Loot button is disabled when there are no items to distribute or the party size is invalid.</p>
+                <p>There's two instances where logic is used to stop invalid states. There is one instance in addLoot() that prevents adding invalid loot data, and another</p>
+                <p>in updateUI(), where it disables the code that renders the split loot values (replaces what would be rendered with -).</p>
+            </section>
+        </main>
+
+        <!-- data -->
+        <button id="data-tab-button">Data</button>
+        <div id="data-tab" hidden>
+            <button id="reset-button">Reset All Data</button>
+            <div class="server">
+                <button id="sync-server-button">Sync to Server</button>
+                <button id="load-server-button">Load from Server</button>
+                <p id="server-message"></p>
+            </div>
+        </div>
+    </body>
+</html>
